@@ -1,0 +1,19 @@
+<h1>Investimentos:</h1>
+<button><a href="{% url 'novo_investimento' %}">Novo Investimento</a></button>
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Investimento</th>
+        <th>Valor</th>
+    </tr>
+    {% for dado in dados %}
+    <!--sintaxe do django e não do python (dados -> inteiramos em uma coleção) (dado -> item desta coleção)-->
+    <tr>
+        <td>{{dado.id}}</td>
+        <!--o que vem depois do '.' é o nome da propriedade que queremos acessar (para sabermos o nome da propriedade que queremos acessar, basta abrir o arquivo de banco de dados no dbrowser, abrir a tabela da aplicação e ver o nome das propriedades)-->
+        <td>{{dado.investimento}}</td>
+        <td>{{dado.valor}}</td>
+        <td><button><a href="{% url 'detalhe' dado.id %}">Detalhe</a></button></td>  <!--gera um link dinâmico para a página de detalhe de um item específico, usando a rota nomeada 'detalhe' e passando o ID do objeto; garante que cada item na lista tenha seu próprio link exclusivo para a página de detalhes correspondente.-->>
+    </tr>
+    {% endfor %} <!--o django exiga que finalize o for-->
+</table>
